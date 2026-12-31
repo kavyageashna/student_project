@@ -1,6 +1,6 @@
 from django.urls import path
 from .views import *
-
+from rest_framework_simplejwt.views import TokenBlacklistView
 
 urlpatterns = [
     # FRONTEND HTML PAGES
@@ -11,4 +11,5 @@ urlpatterns = [
     # BACKEND API
     path('api/login/', LoginView.as_view(), name='api_login'),
     path('api/register/', RegisterView.as_view(), name='api_register'),
+    path('api/logout/',TokenBlacklistView.as_view(),name='api_logout'),
 ]

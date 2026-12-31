@@ -1,27 +1,29 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 
-\<html>
+<html>
 
-\<head>     \<title>STUDENT DASHBOARD\</title> \</head>
+<head>    
+    <title>STUDENT DASHBOARD\</title>
+ </head>
 
-\<body>
+<body>
 
-```
 <h1>WELCOME TO STUDENT DASHBOARD</h1>
 
 <hr>
 
 <h2>Student Information</h2>
 
-<p>Username: <span id="username">Student Name</span></p>
+<p>Username: <span id="username">{{ request.user.username }}</span></p>
 
-<p>Email: <span id="email">student@gmail.com</span></p>
+<p>Email: <span id="email">{{ request.user.email }}</span></p>
 
 <hr>
 
 <h2>MENU</h2>
 
 <ul>
+    
     <li><a href="#">My Profile</a></li>
     <li><a href="#">View Students</a></li>
     <li><a href="#">Update Profile</a></li>
@@ -30,9 +32,12 @@
 
 <br>
 
-<button type="button">LOGOUT</button>
-```
+<button type="button" id="logoutBtn">Logout</button>
 
-\</body>
+{% load static %}
+<script src="{% static 'js/logout.js' %}"></script>
+</script>
 
-\</html>
+</body>
+
+</html>
